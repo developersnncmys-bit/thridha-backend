@@ -87,7 +87,7 @@ function startServer() {
   'https://admin.thridhavarnam.com',
   'https://www.thridhavarnam.com',
   'https://thridhavarnam.com',
-  'http://localhost:3000',
+  'http://localhost:3001',
   'http://localhost:5173'
 ]
 
