@@ -96,10 +96,17 @@ function startServer() {
   'http://localhost:5173'
 ]
 
+// Match Vercel subdomains for the admin + storefront projects, including
+// git-branch previews like `thridha-adminpanel-git-feature-x-abc.vercel.app`
+// and deployment URLs like `thridha-adminpanel-abc123.vercel.app`. Scoped
+// to our two project prefixes so random *.vercel.app sites can't access
+// the API.
+const vercelOriginAllowed = /^https:\/\/thridha-(adminpanel|frontend)(-[a-z0-9-]+)?\.vercel\.app$/
+
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin) || vercelOriginAllowed.test(origin)) {
         callback(null, true)
       } else {
         callback(new Error(`CORS blocked origin: ${origin}`))
