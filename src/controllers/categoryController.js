@@ -28,6 +28,7 @@ exports.create = async (req, res) => {
   const category = await Category.create({
     id,
     name,
+    type: req.body.type === 'apparel' ? 'apparel' : 'saree',
     color: req.body.color || 'maroon',
     image: req.body.image || '',
     region: req.body.region || '',
@@ -41,6 +42,9 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
   const d = { ...req.body }
   delete d.id
+  // Only allow the two valid types through — anything else gets dropped so
+  // a malformed payload can't poison the discriminator.
+  if (d.type !== undefined && d.type !== 'apparel' && d.type !== 'saree') delete d.type
   const category = await Category.findOneAndUpdate({ id: req.params.id }, d, { new: true })
   if (!category) return res.status(404).json({ message: 'Category not found' })
   cache.del(CACHE_KEY)

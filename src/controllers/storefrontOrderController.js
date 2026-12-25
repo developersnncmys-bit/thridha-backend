@@ -21,6 +21,7 @@ function serializeOrderForStorefront(o) {
       qty: Number(it.qty) || 1,
       unitPrice: Number(it.unitPrice) || 0,
       image: it.image || '',
+      ...(it.size ? { size: String(it.size) } : {}),
     })),
     itemCount: Number(o.items) || items.reduce((s, it) => s + (Number(it.qty) || 0), 0) || 0,
     address: {
@@ -172,6 +173,7 @@ exports.place = async (req, res) => {
       unitPrice: Number(it.unitPrice) || 0,
       weave: String(it.weave || ''),
       image: String(it.image || ''),
+      ...(it.size ? { size: String(it.size) } : {}),
     })),
     payMethod,
     shipMethod: String(d.shipMethod || 'standard'),

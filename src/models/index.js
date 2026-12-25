@@ -88,6 +88,63 @@ productSchema.index({ sold: -1 })
 
 const Product = mongoose.model('Product', productSchema)
 
+// Apparels (Kurtas / Lehengas / Anarkalis / Churidars / Shararas). Shares
+// most of the Product shape but the long-form Product Details that
+// matter for a saree (weave / region / length / blouse / zari / pack
+// contains) are dropped in favour of per-size stock. The aggregate
+// `stock` stays in sync with the sum of `sizes[i].stock` so the
+// inventory UI can stay generic.
+const apparelSchema = new mongoose.Schema(
+  {
+    id: { type: String, unique: true, index: true },
+    name: String,
+    category: { type: String, index: true },
+    occasion: { type: String, index: true },
+    color: String,
+    description: String,
+    price: Number,
+    mrp: Number,
+    stock: Number,
+    sold: { type: Number, default: 0 },
+    rating: { type: Number, default: 0 },
+    status: { type: String, index: true },
+    badges: { type: [String], default: [] },
+    flags: { type: [String], default: [] },
+    image: String,
+    images: {
+      type: [{ url: String, color: String, _id: false }],
+      default: [],
+    },
+    // Size inventory — admin picks any subset of XS/S/M/L/XL/XXL and sets
+    // a stock number against each. Rows with stock=0 are stripped at the
+    // controller boundary so the stored array only contains available
+    // sizes. The aggregate `stock` above is kept in sync with the sum.
+    sizes: {
+      type: [{ size: String, stock: Number, _id: false }],
+      default: [],
+    },
+    // Shared product-detail fields that still make sense for apparels.
+    styleNo: String,
+    designNo: String,
+    weight: String,
+    manufactured: String,
+    // Shared long-form sections (reused across both product types).
+    story: String,
+    styleTips: String,
+    fitTips: String,
+    shippingReturns: String,
+    faqs: {
+      type: [{ q: String, a: String, _id: false }],
+      default: [],
+    },
+  },
+  opts,
+)
+apparelSchema.index({ createdAt: -1 })
+apparelSchema.index({ flags: 1 })
+apparelSchema.index({ sold: -1 })
+const Apparel = mongoose.model('Apparel', apparelSchema)
+
 const customerSchema = new mongoose.Schema(
   {
     id: { type: String, unique: true, index: true },
@@ -113,6 +170,17 @@ const Category = mongoose.model(
     {
       id: { type: String, unique: true, index: true },
       name: String,
+      // Discriminator used by the admin to route the category into the
+      // right tab (Sarees vs Apparels) and by the storefront to pick the
+      // right PDP branch. Legacy rows predate the field, so the default
+      // is 'saree' — no existing category disappears from its usual
+      // place after this migration.
+      type: {
+        type: String,
+        enum: ['saree', 'apparel'],
+        default: 'saree',
+        index: true,
+      },
       color: { type: String, default: 'maroon' },
       // Storefront "Shop by weave" rail — Categories double as the weave
       // list. `image` is the tile background (Cloudinary), `region` is the
@@ -282,6 +350,11 @@ const orderSchema = new mongoose.Schema(
             // the product being renamed / re-imaged later).
             weave: String,
             image: String,
+            // Apparel-only: size variant picked on the PDP (XS–XXL).
+            // Sarees have no size, so the field is omitted on those
+            // lines rather than stored as an empty string. The admin
+            // orders view uses this to show "Size · M" per line.
+            size: String,
             _id: false,
           },
         ],
@@ -393,4 +466,4 @@ Payment.schema.index({ status: 1, date: 1 })
 Payment.schema.index({ createdAt: -1 })
 Customer.schema.index({ createdAt: -1 })
 
-module.exports = { Product, Customer, Category, Occasion, Story, Review, Banner, PriceBucket, Order, Payment, Coupon }
+module.exports = { Product, Apparel, Customer, Category, Occasion, Story, Review, Banner, PriceBucket, Order, Payment, Coupon }
