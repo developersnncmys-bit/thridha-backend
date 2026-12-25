@@ -87,6 +87,11 @@ function startServer() {
   'https://admin.thridhavarnam.com',
   'https://www.thridhavarnam.com',
   'https://thridhavarnam.com',
+  // Vercel preview/prod URLs for the admin and storefront. Add any new
+  // vercel.app vanity hosts here, or switch the callback to a regex
+  // match like /\.vercel\.app$/ if you expect many preview subdomains.
+  'https://thridha-adminpanel.vercel.app',
+  'https://thridha-frontend.vercel.app',
   'http://localhost:3001',
   'http://localhost:5173'
 ]
