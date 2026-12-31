@@ -1,0 +1,74 @@
+orphanId,customer,amount,method,status,date,createdAt,razorpayPaymentId,nearestStorefrontId,nearestOrderId,nearestAmount,nearestMethod,nearestDate,nearestCreatedAt,amountDelta,minutesApart,likelyDuplicate
+PAY-4407,Rohitha Mopidevi ,1350,upi,paid,2026-10-01,2026-10-01T13:33:55.760Z,pay_Tif61Aa2qBiAIK,,,,,,,,,no
+PAY-4411,Bhanupriya ,1350,upi,paid,2026-10-02,2026-10-02T11:11:56.925Z,pay_Tj1D9rf0BiKtlD,,,,,,,,,no
+PAY-4413,Praveena ,1599,upi,paid,2026-10-02,2026-10-02T12:11:51.575Z,pay_Tj2EU0Z8jL3m2p,,,,,,,,,no
+PAY-4429,Bhanupriya ,1440,card,paid,2026-10-03,2026-10-03T06:23:50.305Z,pay_TjKprnGmNxNabt,,,,,,,,,no
+PAY-4445,Sandhya Pydala ,1440,upi,paid,2026-10-03,2026-10-03T11:52:29.473Z,pay_TjQR8eeazarxlq,,,,,,,,,no
+PAY-4453,SRIRAJA RAJESWARI DODDI ,13048,upi,paid,2026-10-03,2026-10-03T12:57:11.497Z,pay_TjRXLEjEd7C7f6,,,,,,,,,no
+PAY-4455,L Rajeswari devi ,16890,card,paid,2026-10-03,2026-10-03T13:38:34.040Z,pay_TjSF464sH6IuXT,,,,,,,,,no
+PAY-4471,Vaishnavi Kalaga ,1440,upi,paid,2026-10-03,2026-10-03T16:17:28.881Z,pay_TjUx76fwgNXhXN,,,,,,,,,no
+PAY-4481,Mounika ,6180,card,paid,2026-10-03,2026-10-03T17:44:26.176Z,pay_TjWQsjioWfyDG3,,,,,,,,,no
+PAY-4487,Soujanya ,1899,upi,paid,2026-10-04,2026-10-04T02:41:22.905Z,pay_TjfaDua0UoJ1XW,,,,,,,,,no
+PAY-4549,Phani sneha ,1665,upi,paid,2026-10-05,2026-10-05T09:30:15.171Z,pay_TkB59YSg3jWV3g,,,,,,,,,no
+PAY-4557,Leelarani ,9880,upi,paid,2026-10-05,2026-10-05T10:59:03.722Z,pay_TkCac76Tmn9kyJ,,,,,,,,,no
+PAY-4559,Anga Vijay ,3200,upi,paid,2026-10-05,2026-10-05T11:18:03.041Z,pay_TkCuuIpJSdLmVE,,,,,,,,,no
+PAY-4571,Yamini ,12335,card,paid,2026-10-05,2026-10-05T13:40:28.049Z,pay_TkFLa7KSnw06mf,,,,,,,,,no
+PAY-4611,Karthik Reddy ,2600,upi,paid,2026-10-06,2026-10-06T10:55:46.260Z,pay_Tkb4jaf0fYZtMB,,,,,,,,,no
+PAY-4613,Suma Pulagam ,3200,upi,paid,2026-10-06,2026-10-06T11:41:45.431Z,pay_TkbrIbLLG57fZD,,,,,,,,,no
+PAY-4621,Sukanya ,1950,upi,paid,2026-10-06,2026-10-06T16:03:01.632Z,pay_TkgH5H70dKINTt,,,,,,,,,no
+PAY-4623,Aparna ,3565,card,paid,2026-10-06,2026-10-06T16:33:03.827Z,pay_TkgogMDNXMAocR,,,,,,,,,no
+PAY-4653,M Ramanaiah ,2100,upi,paid,2026-10-07,2026-10-07T14:34:21.318Z,pay_Tl3Jd6CECDUyAl,,,,,,,,,no
+PAY-4661,Dr.Likhitha ,2100,upi,paid,2026-10-07,2026-10-07T17:01:04.315Z,pay_Tl5pkTWwBafgaP,,,,,,,,,no
+PAY-4679,Radhika Sri Harsha Bhupathiraju ,3528,card,paid,2026-10-08,2026-10-08T12:07:11.419Z,pay_TlPMMHfik9zXlW,,,,,,,,,no
+PAY-4693,Bhagya Lakshmi ,2100,upi,paid,2026-10-09,2026-10-09T09:44:10.877Z,pay_TllS7GVTOCtxsb,,,,,,,,,no
+PAY-4697,Navya Sahukari ,4650,card,paid,2026-10-09,2026-10-09T10:14:27.213Z,pay_TllyEtiChzC8yI,,,,,,,,,no
+PAY-4701,Jyothi ,3565,upi,paid,2026-10-09,2026-10-09T11:51:32.662Z,pay_TlncJILQ4H7Wjq,,,,,,,,,no
+PAY-4721,Nani gundabathula ,2550,upi,paid,2026-10-10,2026-10-10T03:58:26.491Z,pay_Tm46GJo9am9wEb,,,,,,,,,no
+PAY-4725,Susan ,1350,card,paid,2026-10-10,2026-10-10T08:20:02.388Z,pay_Tm8YetS112eXUh,,,,,,,,,no
+PAY-4751,Kalyani ,2100,card,paid,2026-10-11,2026-10-11T17:03:19.407Z,pay_Tmg0RXG2ftPVMi,,,,,,,,,no
+PAY-4771,Mrs.Santhi Radhakrishnan ,2550,upi,paid,2026-10-12,2026-10-12T10:24:39.522Z,pay_Tmxk11H4UVsGSl,,,,,,,,,no
+PAY-4773,Pravallika obulasetty ,2100,upi,paid,2026-10-12,2026-10-12T10:29:39.977Z,pay_TmxoNzhMmqH5Eo,,,,,,,,,no
+PAY-4775,Amruth ,2100,upi,paid,2026-10-12,2026-10-12T12:13:22.469Z,pay_TmzbBrWruYSpLc,,,,,,,,,no
+PAY-4787,N sukanya ,2100,upi,paid,2026-10-12,2026-10-12T16:33:33.461Z,pay_Tn41ts2xBWrDHc,,,,,,,,,no
+PAY-4817,Sowmya Boyapati ,2550,upi,paid,2026-10-13,2026-10-13T17:34:43.644Z,pay_TnTbtHSfPHmAbH,,,,,,,,,no
+PAY-4821,Jyothi ,2100,upi,paid,2026-10-14,2026-10-14T01:10:20.696Z,pay_TnbNC7NmKjwMvd,,,,,,,,,no
+PAY-4841,Janavi reddy ,2550,card,paid,2026-10-15,2026-10-15T06:07:42.582Z,pay_To4y38VAUpbb88,,,,,,,,,no
+PAY-4849,Gayatri ,1665,upi,paid,2026-10-15,2026-10-15T13:35:34.236Z,pay_ToCatPD6ZdSeyZ,,,,,,,,,no
+PAY-4879,Kranthi ,5100,upi,paid,2026-10-17,2026-10-17T15:54:10.394Z,pay_Tp1x6KX88zXL1o,,,,,,,,,no
+PAY-4881,"Flat 501,Block A, sivadeep sankalp apartments ,simahapuri colony ",9899,upi,paid,2026-10-17,2026-10-17T17:15:29.491Z,pay_Tp3OgynUz1JgnB,,,,,,,,,no
+PAY-4895,Yellina Padmavathi ,2550,upi,paid,2026-10-19,2026-10-19T12:19:18.271Z,pay_TplQmGl00JewZK,,,,,,,,,no
+PAY-4907,Shiva Macharla ,2900,upi,paid,2026-10-20,2026-10-20T07:07:25.518Z,pay_Tq4es3tMr0lkIY,,,,,,,,,no
+PAY-4915,Bhuvana reddy ,3800,upi,paid,2026-10-20,2026-10-20T16:16:12.271Z,pay_TqE0OsuiIK79EQ,,,,,,,,,no
+PAY-4931,Nani gundabathula ,4900,upi,paid,2026-10-21,2026-10-21T08:45:04.711Z,pay_TqUrJvFogzL6cD,,,,,,,,,no
+PAY-4937,Venkateswarlu  Manduva ,2100,upi,paid,2026-10-21,2026-10-21T10:12:55.960Z,pay_TqWMEZuzTzEdpk,,,,,,,,,no
+PAY-4947,Jayasree Nimmagadda ,7207,card,paid,2026-10-21,2026-10-21T14:44:25.396Z,pay_Tqaz2bEjlf9ebd,,,,,,,,,no
+PAY-4949,Jayasree Nimmagadda ,2300,card,paid,2026-10-21,2026-10-21T15:40:44.813Z,pay_Tqbwb0Cinssvce,,,,,,,,,no
+PAY-4956,Leela ,2100,upi,paid,2026-10-22,2026-10-22T06:42:33.407Z,pay_TqrI78HGbYr62y,,,,,,,,,no
+PAY-4968,Haritha Reddy ,6091,card,paid,2026-10-22,2026-10-22T15:45:41.599Z,pay_Tr0YLa7q81Qx4f,,,,,,,,,no
+PAY-4996,Kella Anusha ,1999,upi,paid,2026-10-24,2026-10-24T17:40:23.168Z,pay_Trpa9sgGMUPnGB,,,,,,,,,no
+PAY-5010,Sandeep ,2100,upi,paid,2026-10-25,2026-10-25T11:11:42.540Z,pay_Ts7UoqVu1pRxRo,,,,,,,,,no
+PAY-5022,Neelima Reddy ,1980,upi,paid,2026-10-26,2026-10-26T02:35:18.564Z,pay_TsNDS6eYg5C0fI,,,,,,,,,no
+PAY-5042,PRAVEENA ,7500,upi,paid,2026-10-27,2026-10-27T01:15:53.440Z,pay_TskPDEAAEUonnK,,,,,,,,,no
+PAY-5056,Srujana ,2500,upi,paid,2026-10-27,2026-10-27T13:26:44.358Z,pay_Tswre93sjdnf4h,,,,,,,,,no
+PAY-5058,Amruth ,2565,upi,paid,2026-10-27,2026-10-27T14:04:52.027Z,pay_TsxVVwkdR2296n,,,,,,,,,no
+PAY-5082,Vijaya Lakshmi ,2565,upi,paid,2026-10-28,2026-10-28T05:51:10.931Z,pay_TtDdYAAVnVryaS,,,,,,,,,no
+PAY-5086,Ravella Vijayalakshmi ,4200,upi,paid,2026-10-28,2026-10-28T07:48:50.677Z,pay_TtFdo38Oa6LwES,,,,,,,,,no
+PAY-5090,Lanka gayethri ,3600,upi,paid,2026-10-28,2026-10-28T16:16:55.090Z,pay_TtOIaFptNEH7nb,,,,,,,,,no
+PAY-5094,Venkateswarlu  Manduva ,6550,upi,paid,2026-10-28,2026-10-28T16:37:43.724Z,pay_TtOeKXNAMDxQ3p,,,,,,,,,no
+PAY-5104,Rajeswari Devi ,7050,card,paid,2026-10-29,2026-10-29T03:08:33.748Z,pay_TtZOmK2hwOeCi4,,,,,,,,,no
+PAY-5108,Sangeetha ,2300,upi,paid,2026-10-29,2026-10-29T04:10:11.592Z,pay_TtaS3ZxDOFSCt8,,,,,,,,,no
+PAY-5116,Bandaru Srividya ,1550,upi,paid,2026-10-29,2026-10-29T07:17:10.185Z,pay_TtddY8TV7DihML,,,,,,,,,no
+PAY-5122,K SWAROOPA ,1550,upi,paid,2026-10-29,2026-10-29T08:01:30.011Z,pay_TteOEl8PcgeBcU,,,,,,,,,no
+PAY-5124,Vasundhara ,3100,upi,paid,2026-10-29,2026-10-29T08:32:02.804Z,pay_TteuWymHPyfUVy,,,,,,,,,no
+PAY-5130,Pravallika obulasetty ,7100,upi,paid,2026-10-29,2026-10-29T11:55:59.035Z,pay_TtiNwE4NHe249A,,,,,,,,,no
+PAY-5132,Lavanya NAALI ,5200,upi,paid,2026-10-29,2026-10-29T11:57:53.477Z,pay_TtiPr5S6DJXh1y,,,,,,,,,no
+PAY-5148,Amruth ,3100,upi,paid,2026-10-30,2026-10-30T03:17:36.667Z,pay_Tty5SP4UJgt8iC,,,,,,,,,no
+PAY-5152,Sirisha ,1550,upi,paid,2026-10-30,2026-10-30T08:48:08.604Z,pay_Tu3imezWiZd3Pz,,,,,,,,,no
+PAY-5156,Sandeepti Devabhakthuni ,1980,upi,paid,2026-10-30,2026-10-30T10:28:15.001Z,pay_Tu5PmAk0Njv1l6,,,,,,,,,no
+PAY-5172,Saritha Boinpally ,17500,upi,paid,2026-10-31,2026-10-31T03:14:35.715Z,pay_TuMZJDPUZuUUpQ,,,,,,,,,no
+PAY-5174,Shirisha mandha ,7240,upi,paid,2026-10-31,2026-10-31T05:41:38.861Z,pay_TuP4rAvA6W6IYi,,,,,,,,,no
+PAY-5180,Divya George ,1550,upi,paid,2026-10-31,2026-10-31T10:36:04.369Z,pay_TuU5P4TZg8yCJB,,,,,,,,,no
+PAY-5206,Aarthi Pasupuleti ,1550,upi,paid,2026-11-02,2026-11-02T02:36:48.298Z,pay_Tv8zlY4IYl0UI6,,,,,,,,,no
+PAY-5210,T Deepthi Madhuri ,5550,upi,paid,2026-11-02,2026-11-02T08:55:51.268Z,pay_TvFS1BWAUfRbty,,,,,,,,,no
+PAY-5216,K Karuna sri ,16800,upi,paid,2026-11-02,2026-11-02T12:30:36.335Z,pay_TvJ71MW6nwxztc,,,,,,,,,no
+PAY-5226,Divya George ,1550,upi,paid,2026-11-03,2026-11-03T05:10:10.632Z,pay_Tva8mAd5mDtbOm,,,,,,,,,no
