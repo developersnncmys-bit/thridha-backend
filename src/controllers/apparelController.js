@@ -221,9 +221,11 @@ exports.create = async (req, res) => {
   const sizes = colorSizes.length ? [] : sanitizeSizes(d.sizes)
   const stock = stockFromColorSizes(colorSizes, sizes) || Number(d.stock) || 0
   const images = sanitizeImages(d.images?.length ? d.images : d.image ? [d.image] : [])
+  const styleId = typeof d.styleNo === 'string' ? d.styleNo.trim() : ''
+  const id = styleId || await nextId(Apparel, 'TDRS-')
   const apparel = await Apparel.create({
     ...d,
-    id: await nextId(Apparel, 'TDRS-'),
+    id,
     price: Number(d.price) || 0,
     mrp: Number(d.mrp) || 0,
     stock,
