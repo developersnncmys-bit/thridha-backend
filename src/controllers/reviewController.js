@@ -15,6 +15,7 @@ exports.list = async (req, res) => {
 // stray whitespace and out-of-range ratings.
 exports.create = async (req, res) => {
   const productId = String(req.body.productId || '').trim()
+  const productName = String(req.body.productName || '').trim()
   const name = String(req.body.name || '').trim()
   const rating = Number(req.body.rating)
   if (!productId) return res.status(400).json({ message: 'productId is required' })
@@ -27,6 +28,7 @@ exports.create = async (req, res) => {
   const review = await Review.create({
     id,
     productId,
+    productName: productName || undefined,
     name,
     rating: Math.round(rating),
     comment: String(req.body.comment || '').trim(),

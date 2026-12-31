@@ -247,7 +247,8 @@ exports.update = async (req, res) => {
 }
 
 exports.restock = async (req, res) => {
-  const qty = Number(req.body.qty) || 0
+  const qty = Math.floor(Number(req.body.qty))
+  if (!qty || qty < 1) return res.status(400).json({ message: 'Quantity must be 1 or more' })
   const product = await Product.findOne({ id: req.params.id })
   if (!product) return res.status(404).json({ message: 'Product not found' })
   product.stock += qty

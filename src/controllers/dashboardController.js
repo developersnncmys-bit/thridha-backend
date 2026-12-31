@@ -233,36 +233,36 @@ async function buildAnalytics() {
     topRevProducts,
   ] = await Promise.all([
     // Revenue (paid payments) — all-time total + current-30d + prior-30d
-    // in a single $facet so we pay one collection scan and split it.
+    // with count included so AOV can be derived from the same source as
+    // Revenue (paid payments basis), keeping Analytics and Dashboard consistent.
     Payment.aggregate([
       { $match: { status: 'paid' } },
       {
         $facet: {
-          total: [{ $group: { _id: null, amount: { $sum: '$amount' } } }],
+          total: [{ $group: { _id: null, amount: { $sum: '$amount' }, count: { $sum: 1 } } }],
           curr: [
             { $match: { createdAt: { $gte: d30Start } } },
-            { $group: { _id: null, amount: { $sum: '$amount' } } },
+            { $group: { _id: null, amount: { $sum: '$amount' }, count: { $sum: 1 } } },
           ],
           prev: [
             { $match: { createdAt: { $gte: d60Start, $lt: d30Start } } },
-            { $group: { _id: null, amount: { $sum: '$amount' } } },
+            { $group: { _id: null, amount: { $sum: '$amount' }, count: { $sum: 1 } } },
           ],
         },
       },
     ]),
-    // Orders — all-time count + amount sum (for AOV), plus the same
-    // 30-day windows so AOV deltas come out of a single pass.
+    // Orders — all-time count for display; amount/AOV come from Payment now.
     Order.aggregate([
       {
         $facet: {
-          total: [{ $group: { _id: null, count: { $sum: 1 }, amount: { $sum: { $ifNull: ['$amount', 0] } } } }],
+          total: [{ $group: { _id: null, count: { $sum: 1 } } }],
           curr: [
             { $match: { createdAt: { $gte: d30Start } } },
-            { $group: { _id: null, count: { $sum: 1 }, amount: { $sum: { $ifNull: ['$amount', 0] } } } },
+            { $group: { _id: null, count: { $sum: 1 } } },
           ],
           prev: [
             { $match: { createdAt: { $gte: d60Start, $lt: d30Start } } },
-            { $group: { _id: null, count: { $sum: 1 }, amount: { $sum: { $ifNull: ['$amount', 0] } } } },
+            { $group: { _id: null, count: { $sum: 1 } } },
           ],
         },
       },
@@ -314,16 +314,22 @@ async function buildAnalytics() {
   ])
 
   const revTotal = revenueRollup[0]?.total[0]?.amount || 0
+  const revCount = revenueRollup[0]?.total[0]?.count || 0
   const revCurr = revenueRollup[0]?.curr[0]?.amount || 0
+  const revCurrCount = revenueRollup[0]?.curr[0]?.count || 0
   const revPrev = revenueRollup[0]?.prev[0]?.amount || 0
+  const revPrevCount = revenueRollup[0]?.prev[0]?.count || 0
 
-  const orderTotal = orderRollup[0]?.total[0] || { count: 0, amount: 0 }
-  const orderCurr = orderRollup[0]?.curr[0] || { count: 0, amount: 0 }
-  const orderPrev = orderRollup[0]?.prev[0] || { count: 0, amount: 0 }
+  const orderTotal = orderRollup[0]?.total[0] || { count: 0 }
+  const orderCurr = orderRollup[0]?.curr[0] || { count: 0 }
+  const orderPrev = orderRollup[0]?.prev[0] || { count: 0 }
 
-  const aov = orderTotal.count ? Math.round(orderTotal.amount / orderTotal.count) : 0
-  const currAov = orderCurr.count ? Math.round(orderCurr.amount / orderCurr.count) : 0
-  const prevAov = orderPrev.count ? Math.round(orderPrev.amount / orderPrev.count) : 0
+  // AOV uses the same paid-payment basis as Revenue so the two metrics
+  // stay in sync. Using all orders (which includes pending/cancelled) was
+  // causing the Analytics AOV to diverge from the Customers page AOV.
+  const aov = revCount ? Math.round(revTotal / revCount) : 0
+  const currAov = revCurrCount ? Math.round(revCurr / revCurrCount) : 0
+  const prevAov = revPrevCount ? Math.round(revPrev / revPrevCount) : 0
 
   // Monthly buckets: produce 6 slots with labels, zero-filled, then
   // overlay the rollup values. Keys match how Mongo's $year/$month

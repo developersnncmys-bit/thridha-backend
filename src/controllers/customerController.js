@@ -121,8 +121,10 @@ exports.list = async (req, res) => {
   const filtered = combined.filter((c) => {
     if (seg === 'registered') {
       if (c.source !== 'registered') return false
-    } else if (seg !== 'all' && ALLOWED_SEGMENT.has(seg) && c.segment !== seg) {
-      return false
+    } else if (seg !== 'all' && ALLOWED_SEGMENT.has(seg)) {
+      // Registered users carry segment:'New' as a placeholder — they are
+      // not CRM customers, so exclude them from segment filters entirely.
+      if (c.source === 'registered' || c.segment !== seg) return false
     }
     if (needle) {
       const hay = `${c.name || ''} ${c.email || ''} ${c.phone || ''} ${c.city || ''} ${c.id || ''}`.toLowerCase()
