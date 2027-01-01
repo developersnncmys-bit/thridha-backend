@@ -261,6 +261,12 @@ exports.tracking = async (req, res) => {
   res.json({ tracking: results })
 }
 
+exports.getOne = async (req, res) => {
+  const order = await Order.findOne({ id: req.params.id }).lean()
+  if (!order) return res.status(404).json({ message: 'Order not found' })
+  res.json(order)
+}
+
 exports.create = async (req, res) => {
   const d = req.body
   const id = await nextId(Order, 'ORD-')

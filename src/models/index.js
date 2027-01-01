@@ -378,6 +378,10 @@ const orderSchema = new mongoose.Schema(
             // lines rather than stored as an empty string. The admin
             // orders view uses this to show "Size · M" per line.
             size: String,
+            // Apparel-only: the colour variant the shopper selected
+            // (lowercase name, e.g. "blue"). Stored so cancel() can
+            // restore the exact per-colour per-size stock bucket.
+            colorId: String,
             _id: false,
           },
         ],

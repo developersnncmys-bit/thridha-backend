@@ -1,4 +1,4 @@
-const { Customer } = require('../models')
+const { Customer, Payment } = require('../models')
 const User = require('../models/User')
 const { nextId, initials, today } = require('../utils/genId')
 const kvCache = require('../utils/cache')
@@ -101,7 +101,16 @@ exports.list = async (req, res) => {
     ? 0
     : Math.min(100, Math.max(1, parseInt(rawPageSize, 10) || 10))
 
-  const combined = await loadCombinedCustomers()
+  const [combined, aovRollup] = await Promise.all([
+    loadCombinedCustomers(),
+    // AOV from paid payments only — same basis as Analytics so both pages agree.
+    // Customer.orders includes cancelled orders (never decremented) which would
+    // inflate the denominator and produce a lower AOV than Analytics shows.
+    Payment.aggregate([
+      { $match: { status: 'paid' } },
+      { $group: { _id: null, amount: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+  ])
 
   // Stat cards show totals across the full combined set, not the
   // filtered/paged page — matches the pre-pagination UX.
@@ -115,6 +124,9 @@ exports.list = async (req, res) => {
     },
     { total: 0, vip: 0, spent: 0, orders: 0 },
   )
+
+  const aovPaid = aovRollup[0]
+  const aov = aovPaid?.count ? Math.round(aovPaid.amount / aovPaid.count) : 0
 
   const needle = String(q || '').trim().toLowerCase()
   const seg = String(segment || 'all')
@@ -148,7 +160,7 @@ exports.list = async (req, res) => {
       total: stats.total,
       vip: stats.vip,
       ltv: stats.spent,
-      aov: stats.orders ? Math.round(stats.spent / stats.orders) : 0,
+      aov,
     },
   })
 }

@@ -1,6 +1,7 @@
 const { Order, Payment, Customer, Product, Apparel } = require('../models')
 const { nextId, initials, today } = require('../utils/genId')
 const { createShiprocketOrder, trackShipment, cancelShiprocketOrder } = require('../services/shiprocket')
+const { getClient: getRazorpay } = require('./razorpayController')
 
 // Shape the Mongo Order doc into the storefront's Order type so
 // `/account/orders` can hydrate without a translation pass on the
@@ -174,6 +175,7 @@ exports.place = async (req, res) => {
       weave: String(it.weave || ''),
       image: String(it.image || ''),
       ...(it.size ? { size: String(it.size) } : {}),
+      ...(it.color ? { colorId: String(it.color).trim().toLowerCase() } : {}),
     })),
     payMethod,
     shipMethod: String(d.shipMethod || 'standard'),
@@ -215,6 +217,7 @@ exports.place = async (req, res) => {
       } else {
         // Not found in Products — try Apparel (kurtis / sets added via Apparels panel)
         const size = String(it.size || '').trim() || null
+        const colorId = String(it.color || '').trim().toLowerCase() || null
         const apparelUpdated = await Apparel.findOneAndUpdate(
           { id: productId },
           { $inc: { stock: -qty, sold: qty } },
@@ -222,10 +225,22 @@ exports.place = async (req, res) => {
         )
         if (apparelUpdated) {
           anyApplied = true
-          // Also decrement the per-size stock for simple size grids.
-          // colorSizes products can't be decremented per-colour here
-          // because the order line doesn't carry colorId.
-          if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
+          if (colorId && size && Array.isArray(apparelUpdated.colorSizes) && apparelUpdated.colorSizes.length > 0) {
+            // Per-colour per-size stock (colorSizes variant). MongoDB arrayFilters
+            // lets us address the nested array in one atomic update.
+            const safeColor = colorId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+            await Apparel.updateOne(
+              { id: productId },
+              { $inc: { 'colorSizes.$[cs].sizes.$[sz].stock': -qty } },
+              {
+                arrayFilters: [
+                  { 'cs.color': { $regex: new RegExp(`^${safeColor}(\\|.*)?$`, 'i') } },
+                  { 'sz.size': size },
+                ],
+              },
+            )
+          } else if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
+            // Simple global size grid (no colour variants).
             await Apparel.updateOne(
               { id: productId, 'sizes.size': size },
               { $inc: { 'sizes.$.stock': -qty } },
@@ -523,13 +538,26 @@ exports.cancel = async (req, res) => {
         } else {
           // Try Apparel
           const size = String(it.size || '').trim() || null
+          const colorId = String(it.colorId || '').trim().toLowerCase() || null
           const apparelUpdated = await Apparel.findOneAndUpdate(
             { id: productId },
             { $inc: { stock: qty, sold: -qty } },
             { new: true },
           )
           if (apparelUpdated) {
-            if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
+            if (colorId && size && Array.isArray(apparelUpdated.colorSizes) && apparelUpdated.colorSizes.length > 0) {
+              const safeColor = colorId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+              await Apparel.updateOne(
+                { id: productId },
+                { $inc: { 'colorSizes.$[cs].sizes.$[sz].stock': qty } },
+                {
+                  arrayFilters: [
+                    { 'cs.color': { $regex: new RegExp(`^${safeColor}(\\|.*)?$`, 'i') } },
+                    { 'sz.size': size },
+                  ],
+                },
+              )
+            } else if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
               await Apparel.updateOne(
                 { id: productId, 'sizes.size': size },
                 { $inc: { 'sizes.$.stock': qty } },
@@ -566,6 +594,32 @@ exports.cancel = async (req, res) => {
         { $set: { 'shiprocket.error': `cancel failed: ${(err.message || 'unknown').slice(0, 480)}` } },
       )
     }
+  }
+
+  // Initiate Razorpay refund for paid storefront orders. Soft-fail — if
+  // Razorpay is unreachable the order stays cancelled and the admin can
+  // issue the refund manually from the Payments panel.
+  const payment = await Payment.findOne({ orderId: order.id, status: 'paid' })
+  if (payment) {
+    let razorpayRefundId
+    if (payment.razorpayPaymentId) {
+      try {
+        const client = getRazorpay()
+        const refund = await client.payments.refund(payment.razorpayPaymentId, {
+          amount: Math.round((payment.amount || 0) * 100), // paise
+          speed: 'normal',
+          notes: { paymentId: payment.id, orderId: order.id },
+        })
+        razorpayRefundId = refund && refund.id
+      } catch (e) {
+        console.warn('[storefront-cancel] razorpay refund failed for', order.id, e.message)
+      }
+    }
+    payment.status = 'refunded'
+    payment.refundedAt = new Date()
+    if (razorpayRefundId) payment.razorpayRefundId = razorpayRefundId
+    await payment.save()
+    await Order.updateOne({ id: order.id }, { $set: { payment: 'refunded' } })
   }
 
   const fresh = await Order.findOne({ id: order.id }).lean()
