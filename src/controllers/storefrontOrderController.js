@@ -1,4 +1,4 @@
-const { Order, Payment, Customer, Product } = require('../models')
+const { Order, Payment, Customer, Product, Apparel } = require('../models')
 const { nextId, initials, today } = require('../utils/genId')
 const { createShiprocketOrder, trackShipment, cancelShiprocketOrder } = require('../services/shiprocket')
 
@@ -211,6 +211,32 @@ exports.place = async (req, res) => {
             { id: productId },
             { $set: { stock: Math.max(0, updated.stock), status: 'out_of_stock' } },
           )
+        }
+      } else {
+        // Not found in Products — try Apparel (kurtis / sets added via Apparels panel)
+        const size = String(it.size || '').trim() || null
+        const apparelUpdated = await Apparel.findOneAndUpdate(
+          { id: productId },
+          { $inc: { stock: -qty, sold: qty } },
+          { new: true },
+        )
+        if (apparelUpdated) {
+          anyApplied = true
+          // Also decrement the per-size stock for simple size grids.
+          // colorSizes products can't be decremented per-colour here
+          // because the order line doesn't carry colorId.
+          if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
+            await Apparel.updateOne(
+              { id: productId, 'sizes.size': size },
+              { $inc: { 'sizes.$.stock': -qty } },
+            )
+          }
+          if (typeof apparelUpdated.stock === 'number' && apparelUpdated.stock <= 0) {
+            await Apparel.updateOne(
+              { id: productId },
+              { $set: { stock: Math.max(0, apparelUpdated.stock), status: 'out_of_stock' } },
+            )
+          }
         }
       }
     } catch (e) {
@@ -493,6 +519,28 @@ exports.cancel = async (req, res) => {
           if (updated.status === 'out_of_stock' && (updated.stock || 0) > 0) patch.status = 'active'
           if (Object.keys(patch).length) {
             await Product.updateOne({ id: productId }, { $set: patch })
+          }
+        } else {
+          // Try Apparel
+          const size = String(it.size || '').trim() || null
+          const apparelUpdated = await Apparel.findOneAndUpdate(
+            { id: productId },
+            { $inc: { stock: qty, sold: -qty } },
+            { new: true },
+          )
+          if (apparelUpdated) {
+            if (size && Array.isArray(apparelUpdated.sizes) && apparelUpdated.sizes.length > 0) {
+              await Apparel.updateOne(
+                { id: productId, 'sizes.size': size },
+                { $inc: { 'sizes.$.stock': qty } },
+              )
+            }
+            const patch = {}
+            if (typeof apparelUpdated.sold === 'number' && apparelUpdated.sold < 0) patch.sold = 0
+            if (apparelUpdated.status === 'out_of_stock' && (apparelUpdated.stock || 0) > 0) patch.status = 'active'
+            if (Object.keys(patch).length) {
+              await Apparel.updateOne({ id: productId }, { $set: patch })
+            }
           }
         }
       } catch (e) {
